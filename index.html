@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storm Talon</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <canvas id="hud"></canvas>
+
+    <!-- Letterbox and radio caption for the carrier launch. -->
+    <div id="cine" class="hidden" aria-hidden="true">
+      <div class="bar top"></div>
+      <div class="bar bottom">
+        <p id="cine-line"></p>
+        <p class="skip"><kbd>Enter</kbd> skip</p>
+      </div>
+    </div>
+
+    <!-- Flight school instructions, shown while training. -->
+    <aside id="coach" class="hidden" aria-live="polite">
+      <p class="step" id="coach-step"></p>
+      <h3 id="coach-title"></h3>
+      <p class="body" id="coach-body"></p>
+      <div class="bar"><i id="coach-bar"></i></div>
+      <p class="foot" id="coach-foot"></p>
+    </aside>
+
+    <section id="menu" class="overlay">
+      <div class="panel">
+        <p class="eyebrow">Carrier air combat</p>
+        <h1>STORM<span>TALON</span></h1>
+        <p class="lede">
+          Pick a theatre, launch from the carrier and clear the sky. New to this? Fly the training first.
+        </p>
+        <div class="worlds" id="worlds" role="radiogroup" aria-label="Theatre"></div>
+        <div class="controls">
+          <div><kbd>W</kbd><kbd>S</kbd><em>Pitch (S pulls up)</em></div>
+          <div><kbd>A</kbd><kbd>D</kbd><em>Roll</em></div>
+          <div><kbd>Q</kbd><kbd>E</kbd><em>Rudder</em></div>
+          <div><kbd>Shift</kbd><em>Afterburner</em></div>
+          <div><kbd>X</kbd><em>Air brake</em></div>
+          <div><kbd>Space</kbd><em>Cannon</em></div>
+          <div><kbd>F</kbd><em>Missile (needs lock)</em></div>
+          <div><kbd>C</kbd><em>Flares</em></div>
+          <div><kbd>T</kbd><em>Next target</em></div>
+          <div><kbd>V</kbd><em>Camera</em></div>
+          <div><kbd>I</kbd><em>Invert pitch</em></div>
+          <div><kbd>Esc</kbd><em>Pause / quit</em> <kbd>M</kbd><em>Mute</em></div>
+        </div>
+        <div class="actions">
+          <button id="start" type="button">Launch</button>
+          <button id="train" type="button" class="ghost">Training</button>
+        </div>
+        <p class="hint">
+          <kbd>Enter</kbd> launch &nbsp; <kbd>T</kbd> training &nbsp; <kbd>1</kbd>–<kbd>4</kbd> or <kbd>←</kbd><kbd>→</kbd>
+          theatre
+        </p>
+        <p class="best" id="best"></p>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay hidden">
+      <div class="panel small">
+        <h2>Paused</h2>
+        <div class="actions">
+          <button id="resume" type="button">Resume</button>
+          <button id="quit" type="button" class="ghost">Quit to menu</button>
+        </div>
+        <p class="hint"><kbd>Esc</kbd> or <kbd>P</kbd> resume &nbsp; <kbd>Q</kbd> quit to menu</p>
+      </div>
+    </section>
+
+    <section id="gameover" class="overlay hidden">
+      <div class="panel small">
+        <p class="eyebrow" id="go-cause">Shot down</p>
+        <h2 id="go-title">Mission over</h2>
+        <dl class="stats">
+          <div><dt>Score</dt><dd id="go-score">0</dd></div>
+          <div><dt>Kills</dt><dd id="go-kills">0</dd></div>
+          <div><dt>Wave</dt><dd id="go-wave">1</dd></div>
+          <div><dt>Best</dt><dd id="go-best">0</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="restart" type="button">Fly again</button>
+          <button id="go-menu" type="button" class="ghost">Main menu</button>
+        </div>
+        <p class="hint"><kbd>Enter</kbd> fly again &nbsp; <kbd>Q</kbd> main menu</p>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
