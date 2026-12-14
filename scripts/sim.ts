@@ -1,4 +1,4 @@
-// Headless soak test for the flight model and enemy AI: `npm run sim`.
+// Headless soak test for the flight model and enemy AI: `pnpm sim`.
 // Runs many minutes of combat in a second or two and reports anything unhealthy.
 import * as THREE from 'three';
 import { Aircraft, PLAYER_FLIGHT, enemyFlight, type Controls } from '../src/entities/aircraft.ts';

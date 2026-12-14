@@ -37,18 +37,18 @@ all collide with them.
 ## Run it
 
 ```bash
-npm install
-npm run dev        # then open the URL it prints
+pnpm install
+pnpm dev           # then open the URL it prints
 ```
 
 Other scripts:
 
-| Command             | What it does                                                    |
-| ------------------- | --------------------------------------------------------------- |
-| `npm run build`     | Type-check and produce a static build in `dist/`                |
-| `npm run preview`   | Serve the production build locally                              |
-| `npm run typecheck` | Type-check only                                                 |
-| `npm run sim`       | Headless soak test of the flight model and enemy AI (see below) |
+| Command          | What it does                                                    |
+| ---------------- | --------------------------------------------------------------- |
+| `pnpm build`     | Type-check and produce a static build in `dist/`                |
+| `pnpm preview`   | Serve the production build locally                              |
+| `pnpm typecheck` | Type-check only                                                 |
+| `pnpm sim`       | Headless soak test of the flight model and enemy AI (see below) |
 
 ## Controls
 
@@ -139,7 +139,7 @@ Most of the feel lives in a few plain objects:
   up on the title screen.
 - `LESSONS` in `src/modes/training.ts`: the text and pass condition of every lesson.
 
-`npm run sim` runs the flight model and enemy pilots without a browser, far faster than
+`pnpm sim` runs the flight model and enemy pilots without a browser, far faster than
 real time, and reports ground crashes, how long bandits hold a firing solution, and
 missile launch rates. Arguments are minutes, number of bandits, `low` (or anything
 else) to make the stand-in player hug the terrain or not, and the world (`islands`,
